@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nemo - Community Volunteering</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Onboarding Screen -->
+    <div id="onboarding" class="screen active">
+      <div class="onboarding-content">
+        <div class="logo-container">
+          <!-- Replace emoji logo with actual Nemo map icon -->
+          <img
+            src="./assets/nemo-logo.png"
+            alt="Nemo logo"
+            class="logo-image"
+            width="64"
+            height="64"
+            loading="lazy"
+          />
+          <h1 class="logo-text">Nemo</h1>
+        </div>
+        <h2 class="headline">Find Your Purpose,<br />Serve Your Community</h2>
+        <p class="subheadline">
+          Connect with local volunteering opportunities and track your positive
+          impact
+        </p>
+        <div class="onboarding-illustration">
+          <div class="illustration-circle circle-1"></div>
+          <div class="illustration-circle circle-2"></div>
+          <div class="illustration-circle circle-3"></div>
+        </div>
+        <button
+          class="btn-primary btn-large"
+          onclick="navigateTo('role-select')"
+        >
+          Get Started
+        </button>
+      </div>
+    </div>
+
+    <!-- Role Selection -->
+    <div id="role-select" class="screen">
+      <div class="auth-container">
+        <button class="back-btn" onclick="navigateTo('onboarding')">←</button>
+        <h1>I want to...</h1>
+        <div class="role-cards">
+          <div class="role-card" onclick="selectRole('volunteer')">
+            <div class="role-icon">🤝</div>
+            <h3>Volunteer</h3>
+            <p>Find and join community events</p>
+          </div>
+          <div class="role-card" onclick="selectRole('organiser')">
+            <div class="role-icon">📋</div>
+            <h3>Organise</h3>
+            <p>Create and manage events</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign In Screen -->
+    <div id="signin" class="screen">
+      <div class="auth-container">
+        <button class="back-btn" onclick="navigateTo('role-select')">←</button>
+        <h1>Welcome Back</h1>
+        <p class="auth-subtitle">Sign in to continue your journey</p>
+
+        <form class="auth-form" onsubmit="handleSignIn(event)">
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <a href="#" class="forgot-link">Forgot password?</a>
+          <button type="submit" class="btn-primary btn-large">Sign In</button>
+        </form>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <button class="btn-secondary btn-large" onclick="handleGoogleSignIn()">
+          <span class="btn-icon">G</span>
+          Sign in with Google
+        </button>
+      </div>
+    </div>
+
+    <!-- Home Feed (Volunteer) -->
+    <div id="home-volunteer" class="screen">
+      <div class="app-header">
+        <div class="greeting">
+          <h1>Hello, Tahamid 👋</h1>
+          <p class="greeting-sub">Ready to make a difference?</p>
+        </div>
+        <button class="notification-btn" onclick="navigateTo('notifications')">
+          <span class="notification-badge">3</span>
+          🔔
+        </button>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-card">
+          <div class="stat-value">24</div>
+          <div class="stat-label">Hours</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Days</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Recommended for You</h2>
+        <button class="text-btn" onclick="navigateTo('events-list')">
+          See all
+        </button>
+      </div>
+
+      <div class="events-scroll">
+        <div class="event-card" onclick="navigateTo('event-detail', 0)">
+          <img
+            src="./assets/beach-cleanup-event.webp"
+            alt="Beach Cleanup"
+            class="event-image"
+          />
+          <div class="event-content">
+            <div class="event-header">
+              <h3>Beach Cleanup Drive</h3>
+              <span class="spots-badge spots-low">5 spots left</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📅 Sat, Dec 14</span>
+              <span class="meta-item">⏰ 9:00 AM</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📍 Sunset Beach</span>
+              <span class="meta-item">⏱️ 3 hours</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card" onclick="navigateTo('event-detail', 1)">
+          <img
+            src="./assets/community-food-bank-event.png"
+            alt="Food Bank"
+            class="event-image"
+          />
+          <div class="event-content">
+            <div class="event-header">
+              <h3>Community Food Bank</h3>
+              <span class="spots-badge">12 spots left</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📅 Sun, Dec 15</span>
+              <span class="meta-item">⏰ 10:00 AM</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📍 CityWalk HUB Center</span>
+              <span class="meta-item">⏱️ 4 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fab" onclick="navigateTo('qr-scan')">
+        <span class="fab-icon">📷</span>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" onclick="navigateTo('home-volunteer')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('map-view')">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Map</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('my-events')">
+          <span class="nav-icon">🎟️</span>
+          <span class="nav-label">My Events</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Home Feed (Organiser) -->
+    <div id="home-organiser" class="screen">
+      <div class="app-header">
+        <div class="greeting">
+          <h1>Hello, Yaman 👋</h1>
+          <p class="greeting-sub organiser-badge">Organiser Dashboard</p>
+        </div>
+        <button class="notification-btn" onclick="navigateTo('notifications')">
+          <span class="notification-badge">5</span>
+          🔔
+        </button>
+      </div>
+
+      <div class="quick-stats">
+        <div class="stat-card">
+          <div class="stat-value">156</div>
+          <div class="stat-label">Volunteers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Events</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Pending</div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Upcoming Events</h2>
+        <button class="text-btn" onclick="navigateTo('organiser-tools')">
+          Manage
+        </button>
+      </div>
+
+      <div class="events-scroll">
+        <div class="event-card organiser-card">
+          <img
+            src="./assets/tree-plantation.jpeg"
+            alt="Tree Planting"
+            class="event-image"
+          />
+          <div class="event-content">
+            <div class="event-header">
+              <h3>Tree Planting Initiative</h3>
+              <span class="organiser-tag">Your Event</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📅 Mon, Dec 16</span>
+              <span class="meta-item">👥 24/30 registered</span>
+            </div>
+            <div class="organiser-actions">
+              <button class="btn-small" onclick="navigateTo('organiser-tools')">
+                Manage
+              </button>
+              <button class="btn-small btn-secondary-small">Check-ins</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Pending Approvals</h2>
+      </div>
+
+      <div class="approval-list">
+        <div class="approval-card">
+          <div class="approval-info">
+            <div class="approval-name">John Mitchell</div>
+            <div class="approval-event">Beach Cleanup Drive</div>
+          </div>
+          <div class="approval-actions">
+            <button class="btn-approve">✓</button>
+            <button class="btn-reject">✕</button>
+          </div>
+        </div>
+        <div class="approval-card">
+          <div class="approval-info">
+            <div class="approval-name">Emma Davis</div>
+            <div class="approval-event">Beach Cleanup Drive</div>
+          </div>
+          <div class="approval-actions">
+            <button class="btn-approve">✓</button>
+            <button class="btn-reject">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fab fab-organiser" onclick="navigateTo('create-event')">
+        <span class="fab-icon">➕</span>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" onclick="navigateTo('home-organiser')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('organiser-tools')">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Events</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('organiser-analytics')">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Events List -->
+    <div id="events-list" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1>All Events</h1>
+        <button class="filter-btn">⚙️</button>
+      </div>
+
+      <div class="filter-chips">
+        <button class="chip active">All</button>
+        <button class="chip">Today</button>
+        <button class="chip">This Week</button>
+        <button class="chip">Environment</button>
+        <button class="chip">Education</button>
+      </div>
+
+      <div class="events-list-container">
+        <div class="event-card" onclick="navigateTo('event-detail', 0)">
+          <img
+            src="/placeholder.svg?height=180&width=320"
+            alt="Beach Cleanup"
+            class="event-image"
+          />
+          <div class="event-content">
+            <div class="event-header">
+              <h3>Beach Cleanup Drive</h3>
+              <span class="spots-badge spots-low">5 spots left</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📅 Sat, Dec 14</span>
+              <span class="meta-item">⏰ 9:00 AM</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📍 Sunset Beach</span>
+              <span class="meta-item">⏱️ 3 hours</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card" onclick="navigateTo('event-detail', 1)">
+          <img
+            src="/placeholder.svg?height=180&width=320"
+            alt="Food Bank"
+            class="event-image"
+          />
+          <div class="event-content">
+            <div class="event-header">
+              <h3>Community Food Bank</h3>
+              <span class="spots-badge">12 spots left</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📅 Sun, Dec 15</span>
+              <span class="meta-item">⏰ 10:00 AM</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📍 Downtown Center</span>
+              <span class="meta-item">⏱️ 4 hours</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-card" onclick="navigateTo('event-detail', 2)">
+          <img
+            src="/placeholder.svg?height=180&width=320"
+            alt="Senior Center"
+            class="event-image"
+          />
+          <div class="event-content">
+            <div class="event-header">
+              <h3>Senior Center Visit</h3>
+              <span class="spots-badge">8 spots left</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📅 Mon, Dec 16</span>
+              <span class="meta-item">⏰ 2:00 PM</span>
+            </div>
+            <div class="event-meta">
+              <span class="meta-item">📍 Oakwood Senior Center</span>
+              <span class="meta-item">⏱️ 2 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateTo('home-volunteer')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('map-view')">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Map</span>
+        </button>
+        <button class="nav-item active" onclick="navigateTo('my-events')">
+          <span class="nav-icon">🎟️</span>
+          <span class="nav-label">My Events</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Event Detail -->
+    <div id="event-detail" class="screen">
+      <div class="event-detail-hero">
+        <button class="back-btn-absolute" onclick="goBack()">←</button>
+        <img
+          src="/placeholder.svg?height=300&width=400"
+          alt="Event"
+          class="hero-image"
+        />
+      </div>
+
+      <div class="event-detail-content">
+        <div class="event-detail-header">
+          <h1>Beach Cleanup Drive</h1>
+          <span class="category-badge">Environment</span>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-row">
+            <span class="detail-icon">📅</span>
+            <div class="detail-text">
+              <div class="detail-label">Date & Time</div>
+              <div class="detail-value">
+                Saturday, Dec 14 • 9:00 AM - 12:00 PM
+              </div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">📍</span>
+            <div class="detail-text">
+              <div class="detail-label">Location</div>
+              <div class="detail-value">Sunset Beach, Coastal Drive</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <span class="detail-icon">👥</span>
+            <div class="detail-text">
+              <div class="detail-label">Volunteers</div>
+              <div class="detail-value">25/30 registered</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>About This Event</h3>
+          <p class="event-description">
+            Join us for our monthly beach cleanup initiative! Help keep our
+            coastline clean and protect marine life. All supplies provided.
+            Bring sunscreen and water. Perfect for families and individuals
+            alike.
+          </p>
+        </div>
+
+        <div class="detail-section">
+          <h3>What You'll Do</h3>
+          <ul class="task-list">
+            <li>Collect plastic waste and debris</li>
+            <li>Sort recyclable materials</li>
+            <li>Document findings for environmental reports</li>
+            <li>Enjoy refreshments after the cleanup</li>
+          </ul>
+        </div>
+
+        <div class="detail-section">
+          <h3>Organiser</h3>
+          <div class="organiser-info">
+            <div class="organiser-avatar">🌊</div>
+            <div>
+              <div class="organiser-name">Ocean Guardians Foundation</div>
+              <div class="organiser-meta">124 events • 4.8★</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button
+            class="btn-primary btn-large"
+            onclick="navigateTo('event-register')"
+          >
+            Register Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Registration -->
+    <div id="event-register" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1>Register</h1>
+      </div>
+
+      <div class="register-container">
+        <div class="register-event-info">
+          <h2>Beach Cleanup Drive</h2>
+          <p>Sat, Dec 14 • 9:00 AM</p>
+        </div>
+
+        <form class="register-form" onsubmit="handleRegistration(event)">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" value="Yaman Wazzan" required />
+          </div>
+
+          <div class="input-group">
+            <label>Email</label>
+            <input type="email" value="yaman@example.com" required />
+          </div>
+
+          <div class="input-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+9 (555) 000-0000" required />
+          </div>
+
+          <div class="input-group">
+            <label>Emergency Contact</label>
+            <input type="tel" placeholder="+9 (555) 000-0000" required />
+          </div>
+
+          <div class="input-group">
+            <label>T-Shirt Size (Optional)</label>
+            <select>
+              <option>Select size</option>
+              <option>Small</option>
+              <option>Medium</option>
+              <option>Large</option>
+              <option>X-Large</option>
+            </select>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" required />
+            <label for="terms">I agree to the terms and conditions</label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="waiver" />
+            <label for="waiver">I accept the liability waiver</label>
+          </div>
+
+          <button type="submit" class="btn-primary btn-large">
+            Confirm Registration
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map View -->
+    <div id="map-view" class="screen">
+      <div class="map-container">
+        <div class="map-placeholder">
+          <img src="./assets/map-mockup.png" alt="Map mockup" class="map-mockup" loading="lazy" />
+          <div class="map-pin pin-1" onclick="showEventPin(0)">📍</div>
+          <div class="map-pin pin-2" onclick="showEventPin(1)">📍</div>
+          <div class="map-pin pin-3" onclick="showEventPin(2)">📍</div>
+          <div class="user-location">📍</div>
+        </div>
+
+        <div class="map-search">
+          <input type="text" placeholder="Search locations..." />
+          <button class="map-search-btn">🔍</button>
+        </div>
+
+        <div class="map-legend">
+          <button class="legend-item active">
+            <span class="legend-color" style="background: #818cf8"></span>
+            All Events
+          </button>
+          <button class="legend-item">
+            <span class="legend-color" style="background: #2dd4bf"></span>
+            Today
+          </button>
+        </div>
+
+        <div id="map-event-card" class="map-event-card">
+          <div class="map-card-content">
+            <h3>Beach Cleanup Drive</h3>
+            <p>📅 Sat, Dec 14 • ⏰ 9:00 AM</p>
+            <p>📍 2.3 km away</p>
+            <button
+              class="btn-primary btn-small"
+              onclick="navigateTo('event-detail', 0)"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateTo('home-volunteer')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item active" onclick="navigateTo('map-view')">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Map</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('my-events')">
+          <span class="nav-icon">🎟️</span>
+          <span class="nav-label">My Events</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- QR Scan -->
+    <div id="qr-scan" class="screen">
+      <div class="qr-scan-container">
+        <button class="back-btn-absolute light" onclick="goBack()">←</button>
+        <div class="scan-frame">
+          <div class="scan-corner tl"></div>
+          <div class="scan-corner tr"></div>
+          <div class="scan-corner bl"></div>
+          <div class="scan-corner br"></div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="scan-instructions">
+          <h2>Scan QR Code</h2>
+          <p>Position the QR code within the frame</p>
+        </div>
+        <button class="btn-secondary btn-large" onclick="simulateQRScan()">
+          Simulate Scan
+        </button>
+      </div>
+    </div>
+
+    <!-- QR Success -->
+    <div id="qr-success" class="screen">
+      <div class="success-container">
+        <div class="success-icon">✓</div>
+        <h1>Check-in Successful!</h1>
+        <p class="success-message">You've been checked in to:</p>
+        <div class="success-event-card">
+          <h2>Beach Cleanup Drive</h2>
+          <p>Saturday, Dec 14 • 9:00 AM</p>
+          <p>+3 volunteer hours</p>
+        </div>
+        <button
+          class="btn-primary btn-large"
+          onclick="navigateTo('home-volunteer')"
+        >
+          Back to Home
+        </button>
+      </div>
+    </div>
+
+    <!-- My Events -->
+    <div id="my-events" class="screen">
+      <div class="screen-header">
+        <h1>My Events</h1>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('upcoming')">
+          Upcoming
+        </button>
+        <button class="tab" onclick="switchTab('past')">Past</button>
+      </div>
+
+      <div id="upcoming-events" class="events-list-container">
+        <div class="my-event-card">
+          <div class="my-event-date">
+            <div class="date-day">14</div>
+            <div class="date-month">DEC</div>
+          </div>
+          <div class="my-event-content">
+            <h3>Beach Cleanup Drive</h3>
+            <p>📍 Sunset Beach</p>
+            <p>⏰ 9:00 AM - 12:00 PM</p>
+            <button class="btn-qr" onclick="showTicket()">Show QR Code</button>
+          </div>
+        </div>
+
+        <div class="my-event-card">
+          <div class="my-event-date">
+            <div class="date-day">15</div>
+            <div class="date-month">DEC</div>
+          </div>
+          <div class="my-event-content">
+            <h3>Community Food Bank</h3>
+            <p>📍 Downtown Center</p>
+            <p>⏰ 10:00 AM - 2:00 PM</p>
+            <button class="btn-qr" onclick="showTicket()">Show QR Code</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="past-events" class="events-list-container" style="display: none">
+        <div class="my-event-card completed">
+          <div class="my-event-date">
+            <div class="date-day">01</div>
+            <div class="date-month">DEC</div>
+          </div>
+          <div class="my-event-content">
+            <h3>Tree Planting Initiative</h3>
+            <p>📍 Central Park</p>
+            <p>⏰ Completed • +4 hours</p>
+            <span class="completed-badge">✓ Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateTo('home-volunteer')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('map-view')">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Map</span>
+        </button>
+        <button class="nav-item active" onclick="navigateTo('my-events')">
+          <span class="nav-icon">🎟️</span>
+          <span class="nav-label">My Events</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Ticket/QR Code Modal -->
+    <div id="ticket-modal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <h2>Your Ticket</h2>
+        <div class="ticket-info">
+          <h3>Beach Cleanup Drive</h3>
+          <p>Saturday, Dec 14 • 9:00 AM</p>
+        </div>
+        <div class="qr-code-display">
+          <div class="qr-code">
+            <div class="qr-grid"></div>
+          </div>
+        </div>
+        <p class="qr-instructions">Show this code at check-in</p>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div id="profile" class="screen">
+      <div class="profile-header">
+        <div class="profile-avatar">👱🏻‍♂️</div>
+        <h1>Tahamid Hossain</h1>
+        <p class="profile-email">tahamid@example.com</p>
+        <button
+          class="btn-secondary btn-small"
+          onclick="navigateTo('edit-profile')"
+        >
+          Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-stats-grid">
+        <div class="profile-stat-card">
+          <div class="profile-stat-value">24</div>
+          <div class="profile-stat-label">Total Hours</div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="profile-stat-value">8</div>
+          <div class="profile-stat-label">Events Joined</div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="profile-stat-value">3</div>
+          <div class="profile-stat-label">Badges Earned</div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="profile-stat-value">12</div>
+          <div class="profile-stat-label">Active Days</div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2>Contribution Tracking</h2>
+        <div class="progress-container">
+          <div class="progress-header">
+            <span>Monthly Goal</span>
+            <span class="progress-value">24/30 hours</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="contributionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2>Badges</h2>
+        <div class="badges-grid">
+          <div class="badge-item">
+            <div class="badge-icon earned">🌟</div>
+            <div class="badge-name">First Event</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon earned">🔥</div>
+            <div class="badge-name">5 Day Streak</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon earned">🌱</div>
+            <div class="badge-name">Eco Warrior</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-icon">🏆</div>
+            <div class="badge-name">20 Events</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h2>Settings</h2>
+        <div class="settings-list">
+          <button class="setting-item">
+            <span>🔔 Notifications</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="setting-item">
+            <span>🔒 Privacy</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="setting-item">
+            <span>❓ Help & Support</span>
+            <span class="arrow">→</span>
+          </button>
+          <button class="setting-item" onclick="navigateTo('role-select')">
+            <span>🚪 Sign Out</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateTo('home-volunteer')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('map-view')">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-label">Map</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('my-events')">
+          <span class="nav-icon">🎟️</span>
+          <span class="nav-label">My Events</span>
+        </button>
+        <button class="nav-item active" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Notifications -->
+    <div id="notifications" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1>Notifications</h1>
+      </div>
+
+      <div class="notifications-list">
+        <div class="notification-item unread">
+          <div class="notification-icon">🎉</div>
+          <div class="notification-content">
+            <h3>Registration Confirmed!</h3>
+            <p>You're registered for Beach Cleanup Drive</p>
+            <span class="notification-time">2 hours ago</span>
+          </div>
+        </div>
+
+        <div class="notification-item unread">
+          <div class="notification-icon">⏰</div>
+          <div class="notification-content">
+            <h3>Event Tomorrow</h3>
+            <p>Beach Cleanup Drive starts at 9:00 AM</p>
+            <span class="notification-time">1 day ago</span>
+          </div>
+        </div>
+
+        <div class="notification-item">
+          <div class="notification-icon">🏆</div>
+          <div class="notification-content">
+            <h3>Badge Earned!</h3>
+            <p>You earned the "Eco Warrior" badge</p>
+            <span class="notification-time">3 days ago</span>
+          </div>
+        </div>
+
+        <div class="notification-item">
+          <div class="notification-icon">📍</div>
+          <div class="notification-content">
+            <h3>New Event Nearby</h3>
+            <p>Check out "Tree Planting" - 1.5 km away</p>
+            <span class="notification-time">5 days ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organiser Tools -->
+    <div id="organiser-tools" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="navigateTo('home-organiser')">
+          ←
+        </button>
+        <h1>Manage Events</h1>
+        <button class="add-btn" onclick="navigateTo('create-event')">➕</button>
+      </div>
+
+      <div class="organiser-events-list">
+        <div class="organiser-event-card">
+          <div class="organiser-event-header">
+            <h3>Beach Cleanup Drive</h3>
+            <span class="status-badge status-active">Active</span>
+          </div>
+          <div class="organiser-event-stats">
+            <div class="stat-item">
+              <span class="stat-label">Registered</span>
+              <span class="stat-value">25/30</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Checked In</span>
+              <span class="stat-value">0/25</span>
+            </div>
+          </div>
+          <p class="organiser-event-date">📅 Sat, Dec 14 • 9:00 AM</p>
+          <div class="organiser-event-actions">
+            <button class="btn-small">Edit</button>
+            <button class="btn-small">Attendees</button>
+            <button class="btn-small">Check-ins</button>
+          </div>
+        </div>
+
+        <div class="organiser-event-card">
+          <div class="organiser-event-header">
+            <h3>Tree Planting Initiative</h3>
+            <span class="status-badge status-upcoming">Upcoming</span>
+          </div>
+          <div class="organiser-event-stats">
+            <div class="stat-item">
+              <span class="stat-label">Registered</span>
+              <span class="stat-value">24/30</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Pending</span>
+              <span class="stat-value">3</span>
+            </div>
+          </div>
+          <p class="organiser-event-date">📅 Mon, Dec 16 • 10:00 AM</p>
+          <div class="organiser-event-actions">
+            <button class="btn-small">Edit</button>
+            <button class="btn-small">Attendees</button>
+            <button class="btn-small">Approve</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateTo('home-organiser')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item active" onclick="navigateTo('organiser-tools')">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Events</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('organiser-analytics')">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Create Event -->
+    <div id="create-event" class="screen">
+      <div class="screen-header">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1>Create Event</h1>
+      </div>
+
+      <div class="create-event-container">
+        <form class="create-event-form" onsubmit="handleCreateEvent(event)">
+          <div class="input-group">
+            <label>Event Title</label>
+            <input
+              type="text"
+              placeholder="e.g., Beach Cleanup Drive"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Category</label>
+            <select required>
+              <option value="">Select category</option>
+              <option>Environment</option>
+              <option>Education</option>
+              <option>Community</option>
+              <option>Health</option>
+              <option>Animal Welfare</option>
+            </select>
+          </div>
+
+          <div class="input-row">
+            <div class="input-group">
+              <label>Date</label>
+              <input type="date" required />
+            </div>
+            <div class="input-group">
+              <label>Time</label>
+              <input type="time" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Duration (hours)</label>
+            <input type="number" placeholder="3" min="1" required />
+          </div>
+
+          <div class="input-group">
+            <label>Location</label>
+            <input
+              type="text"
+              placeholder="Sunset Beach, Coastal Drive"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Max Volunteers</label>
+            <input type="number" placeholder="30" min="1" required />
+          </div>
+
+          <div class="input-group">
+            <label>Description</label>
+            <textarea
+              rows="4"
+              placeholder="Tell volunteers about this event..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="input-group">
+            <label>What Volunteers Will Do</label>
+            <textarea
+              rows="3"
+              placeholder="List the tasks..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="approval-required" />
+            <label for="approval-required"
+              >Require approval for registration</label
+            >
+          </div>
+
+          <button type="submit" class="btn-primary btn-large">
+            Create Event
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Organiser Analytics -->
+    <div id="organiser-analytics" class="screen">
+      <div class="screen-header">
+        <h1>Analytics</h1>
+      </div>
+
+      <div class="analytics-container">
+        <div class="analytics-summary">
+          <div class="analytics-card">
+            <div class="analytics-value">156</div>
+            <div class="analytics-label">Total Volunteers</div>
+            <div class="analytics-change positive">+12% this month</div>
+          </div>
+          <div class="analytics-card">
+            <div class="analytics-value">624</div>
+            <div class="analytics-label">Total Hours</div>
+            <div class="analytics-change positive">+8% this month</div>
+          </div>
+        </div>
+
+        <div class="analytics-section">
+          <h2>Event Performance</h2>
+          <div class="analytics-chart">
+            <canvas id="eventsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="analytics-section">
+          <h2>Top Events</h2>
+          <div class="top-events-list">
+            <div class="top-event-item">
+              <div class="rank">1</div>
+              <div class="top-event-info">
+                <h4>Beach Cleanup Drive</h4>
+                <p>48 volunteers • 144 hours</p>
+              </div>
+            </div>
+            <div class="top-event-item">
+              <div class="rank">2</div>
+              <div class="top-event-info">
+                <h4>Tree Planting Initiative</h4>
+                <p>36 volunteers • 108 hours</p>
+              </div>
+            </div>
+            <div class="top-event-item">
+              <div class="rank">3</div>
+              <div class="top-event-info">
+                <h4>Community Food Bank</h4>
+                <p>28 volunteers • 112 hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item" onclick="navigateTo('home-organiser')">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('organiser-tools')">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Events</span>
+        </button>
+        <button
+          class="nav-item active"
+          onclick="navigateTo('organiser-analytics')"
+        >
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Analytics</span>
+        </button>
+        <button class="nav-item" onclick="navigateTo('profile')">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
